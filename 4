@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod-with-secrets
+spec:
+  volumes:
+    -name: secret-string
+    secret:
+      secretName: my-secret-string
+    -name: secret-base64
+    secret:
+      secretName: my-secret-base64
+    -name: my-secret-file
+      secret:
+    secretName: my-secret-file
+  containers:
+    -name: my-container-with-secrets
+    image: ngnix
+    volumeMount:
+      -name: secret-string
+        readOnly: true
+        mountPath: "/etc/secret-string"
+      -name: secret-base64
+        readOnly: true
+        mountPath: "/etc/secret-base64"
+      -name: secret-file
+        readOnly: true
+        mountPath: "/etc/secret-file"        
+

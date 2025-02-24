@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-web
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - containerPort: 80
+          name: db-port
+        volumeMounts:
+        - name: dbvol
+          mountPath: /var/db-vol
+      volumes:
+      - name: dbvol
+        persistentVolumeClaim:
+          claimName: my-pvc
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+  labels:
+    app: nginx
+spec: 
+  ports:
+  - port: 80
+    name: db-port
+  selector:
+    app: nginx
