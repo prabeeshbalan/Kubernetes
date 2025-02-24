@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: empty-dir-pod-hdd
+spec:
+  containers:
+  - image: nginx
+    name: empty-dir-pod-hdd
+    volumeMounts:
+    - mountPath: /scratch-space
+      name: scratch-space
+  volumes:
+  - name: scratch-space
+    emptyDir:
+      sizeLimit: 50Mi
